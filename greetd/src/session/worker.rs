@@ -1,10 +1,10 @@
 use std::{env, ffi::CString, os::unix::net::UnixDatagram};
 
+use elevate_pam::constants::{PAM_CHANGE_EXPIRED_AUTHTOK, PAM_DELETE_CRED, PAM_ESTABLISH_CRED};
 use nix::{
     sys::wait::waitpid,
     unistd::{execve, fork, setgid, setgroups, setsid, setuid, ForkResult},
 };
-use elevate_pam::constants::{PAM_CHANGE_EXPIRED_AUTHTOK, PAM_DELETE_CRED, PAM_ESTABLISH_CRED};
 use serde::{Deserialize, Serialize};
 
 /// pam-sys's old `PamFlag::NONE` was just 0 -- elevate-pam's flag
@@ -154,7 +154,7 @@ fn worker(sock: &UnixDatagram) -> Result<(), Error> {
     // Add GREETD_SOCK if this is a greeter session - we do this early as we are about to reuse the
     // buffer, invalidating our borrow.
     if let SessionClass::Greeter = class {
-        pam.putenv(&format!("GREETD_SOCK={}", &listener_path))?;
+        pam.putenv(&format!("GREETD_SOCK={}", listener_path))?;
     }
 
     // Fetch our arguments from the parent.
@@ -271,8 +271,9 @@ fn worker(sock: &UnixDatagram) -> Result<(), Error> {
 
             // Drop privileges to target user. Not initgroups() -- see
             // zainium_passwd::groups_for_user's doc comment.
-            let zainium_gids = crate::zainium_passwd::groups_for_user(&user.name, user.gid.as_raw())
-                .expect("unable to read groups");
+            let zainium_gids =
+                crate::zainium_passwd::groups_for_user(&user.name, user.gid.as_raw())
+                    .expect("unable to read groups");
             setgroups(&zainium_gids).expect("unable to set groups");
             setgid(user.gid).expect("unable to set GID");
             setuid(user.uid).expect("unable to set UID");
