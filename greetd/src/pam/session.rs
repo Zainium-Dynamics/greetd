@@ -1,9 +1,9 @@
 use std::{ffi::CString, pin::Pin};
 
-use elevate_pam::conv::{pam_conv_from_converser, Converser};
-use elevate_pam::constants::*;
-use elevate_pam::types::{ItemType, Message, MsgStyle, Response};
 use elevate_pam::appl::PamBuilder;
+use elevate_pam::constants::*;
+use elevate_pam::conv::{pam_conv_from_converser, Converser};
+use elevate_pam::types::{ItemType, Message, MsgStyle, Response};
 use elevate_pam::PamHandle;
 
 use super::{converse::Converse, PamError};

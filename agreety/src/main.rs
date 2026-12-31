@@ -45,17 +45,17 @@ fn get_issue() -> Result<String, Box<dyn std::error::Error>> {
     // FHS one for portability on a real FHS host.
     Ok((fs::read_to_string("/overlayer/syshub/etc/issue")
         .or_else(|_| fs::read_to_string("/etc/issue"))?)
-        .replace(
-            "\\S",
-            &get_distro_name().unwrap_or_else(|_| "Linux".to_string()),
-        )
-        .replace("\\l", &format!("tty{vtnr}"))
-        .replace("\\s", uts.sysname().to_str().unwrap())
-        .replace("\\r", uts.release().to_str().unwrap())
-        .replace("\\v", uts.version().to_str().unwrap())
-        .replace("\\n", uts.nodename().to_str().unwrap())
-        .replace("\\m", uts.machine().to_str().unwrap())
-        .replace("\\\\", "\\"))
+    .replace(
+        "\\S",
+        &get_distro_name().unwrap_or_else(|_| "Linux".to_string()),
+    )
+    .replace("\\l", &format!("tty{vtnr}"))
+    .replace("\\s", uts.sysname().to_str().unwrap())
+    .replace("\\r", uts.release().to_str().unwrap())
+    .replace("\\v", uts.version().to_str().unwrap())
+    .replace("\\n", uts.nodename().to_str().unwrap())
+    .replace("\\m", uts.machine().to_str().unwrap())
+    .replace("\\\\", "\\"))
 }
 
 enum LoginResult {
