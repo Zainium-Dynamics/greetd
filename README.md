@@ -11,7 +11,7 @@ no real `/etc`, `/usr`, or `/bin` at the root — everything lives under
   path first, falling back to the plain FHS path for portability on a
   real FHS host.
 - Ported off `pam-sys` (C ABI / `dlopen("libpam.so.0")`) onto
-  [`elevate-pam`](https://github.com/Zainium-Dynamics/elevate-privilege)'s
+  [`elevate-pam`](https://github.com/Zainium-Dynamics/elevate-pam)'s
   own native Rust API directly — no runtime PAM library
   SONAME/dlopen/`$PATH` lookup at all anymore.
 - Dropped `fakegreet` (unused on Zainium).

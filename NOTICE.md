@@ -17,7 +17,7 @@ Zainium OS.
   Each now tries the real Zainium path first, falling back to the
   plain FHS path for portability on a real FHS host.
 - **`pam-sys` removed**: replaced with a direct dependency on
-  [`elevate-pam`](https://github.com/Zainium-Dynamics/elevate-privilege)'s
+  [`elevate-pam`](https://github.com/Zainium-Dynamics/elevate-pam)'s
   own native Rust API (`PamBuilder`/`PamHandle`) instead of the C-ABI
   `pam-sys` crate, which dlopened/linked against whatever
   `libpam.so.0` happened to be on the runtime linker path.
